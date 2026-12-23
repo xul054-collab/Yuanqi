@@ -20,7 +20,7 @@ data/            9 张整理后的公开数据表（CSV）
 sql/analysis.sql 份额变化、品类跑赢幅度、竞品同比、集中度等查询
 build_db.py      CSV 导入 SQLite 并运行查询
 charts.py        生成 charts/ 下的 8 张图
-portfolio.html   作品集源文件（用浏览器打印为 PDF）
+portfolio.html   作品集源文件（用浏览器打印为 PDF）；index.html 为 GitHub Pages 网页版
 portfolio.pdf    作品集
 ```
 
