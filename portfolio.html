@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 14mm 15mm 13mm 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Noto Sans CJK SC", "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.6; color: #191919; }
+.kicker { font-size: 8.8pt; color: #257de0; font-weight: 700; letter-spacing: .5px; }
+h1 { font-size: 19pt; line-height: 1.3; margin: 3pt 0 2pt; }
+.sub { font-size: 10.5pt; color: #444; }
+.meta { font-size: 8.4pt; color: #666; margin-top: 5pt; padding-bottom: 7pt; border-bottom: 1.5pt solid #191919; }
+h2 { break-after: avoid; font-size: 12.5pt; margin: 13pt 0 5pt; padding-left: 7pt; border-left: 3.5pt solid #257de0; line-height: 1.3; break-after: avoid; }
+h3 { font-size: 10.3pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 3pt 0; text-align: justify; }
+.box { background: #f3f7fd; border: 0.8pt solid #cfe0f6; border-radius: 4pt; padding: 8pt 11pt; margin: 8pt 0; }
+.box ol { padding-left: 15pt; }
+.box li { margin: 3pt 0; }
+b.hl { color: #1a5fb4; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.7pt; break-inside: avoid; }
+th { background: #eef1f5; text-align: left; font-weight: 700; }
+th, td { border: 0.6pt solid #d4d8de; padding: 3pt 5pt; vertical-align: top; }
+td.n { text-align: right; white-space: nowrap; }
+.charts { display: flex; gap: 10pt; margin: 6pt 0; break-inside: avoid; }
+.charts figure { flex: 1; }
+.charts img { width: 100%; display: block; }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1pt; }
+.note { font-size: 8pt; color: #666; }
+pre { font-family: "Liberation Mono", "Noto Sans Mono CJK SC", monospace; font-size: 7.6pt; line-height: 1.42; background: #f6f6f6; border: 0.6pt solid #ddd; border-radius: 3pt; padding: 6pt 8pt; margin: 5pt 0; white-space: pre-wrap; }
+.wire { border: 0.8pt solid #bbb; border-radius: 4pt; padding: 6pt; margin: 6pt 0; break-inside: avoid; font-size: 8.2pt; }
+.wire .lab { font-size: 7.6pt; color: #888; margin-bottom: 3pt; }
+.wrow { display: flex; gap: 5pt; margin-bottom: 5pt; }
+.wrow div { flex: 1; border: 0.6pt dashed #9bbbe6; background: #f7faff; border-radius: 3pt; padding: 4pt 5pt; min-height: 30pt; }
+.wrow div b { display: block; font-size: 8.2pt; }
+.wrow div span { color: #666; font-size: 7.6pt; }
+.src { font-size: 7.3pt; line-height: 1.35; color: #444; }
+.src li { margin: 1.5pt 0; word-break: break-all; }
+.pb { break-before: page; }
+</style></head><body>
+
+<div class="kicker">作品集｜应聘岗位：元气森林 校招 · 数据分析师（实习，北京）</div>
+<h1>存量市场里的“转得快”：元气森林品类增长与终端动销分析</h1>
+<div class="sub">行业大盘 · 品类表现 · 渠道与竞品 · 门店动销指标体系与 BI 看板设计</div>
+<div class="meta">刘轩宇｜加州大学圣地亚哥分校 经济学学士（预计 2027 年 3 月毕业）｜xul035@126.com｜18052189737<br>
+数据截至 2026 年 12 月｜全部使用公开数据（行业研究机构数据经媒体转引、企业公开披露、上市公司年报）｜分析流程：CSV → SQLite → SQL → Python 出图</div>
+
+<h2>一页结论</h2>
+<p>元气森林没有上市，不公开完整财务数据。我用公开的行业数据、经销商大会披露和竞品年报，回答一个问题：<b>当饮料大盘不再增长、门店已经铺满时，元气森林的增长靠什么守住，数据分析团队应该盯哪些指标？</b></p>
+<div class="box"><ol>
+<li><b>大盘：增长杠杆从“铺货”转向“单店动销”。</b>饮料产量累计增速从 2019 年的 7% 降到 2025 年的 3%，2026 年按前 7 个月推算约 −1%；线下饮料数值铺货率已达 95%，快消门店数从约 626 万家降到约 617 万家，单店产出增速由 +7.1% 转为 −5.3%（S1）。<b class="hl">继续铺货的空间很小，下一阶段要看每家店卖得动多少。</b></li>
+<li><b>元气森林：在下滑的品类里相对跑赢，但份额增幅在收窄。</b>线下饮料销售额份额从 2023 年的 1.87% 升到 2026 年 9 月的 2.30%，但每期增幅从 +0.26 个百分点降到 +0.06 个百分点（S1，本人用 SQL 计算）。2026 年 1–9 月，气泡水品类下滑 9.5%，元气森林夏黑葡萄气泡水增长 19.4%，跑赢 28.9 个百分点。</li>
+<li><b>两大单品守住高份额。</b>2025 年上半年外星人在电解质水的销售额份额为 46.5%，好自在在中式养生水的份额为 50.8%；2026 年两者均为双位数增长（S2）。但电解质水已有至少 28 个品牌入场，价格带被拉低（S5、S6、S13）。</li>
+<li><b>渠道：铺得广已经做到，“一元乐享 + 五码合一”是转向精细化的基础。</b>2025 年底合作网点突破 128 万家，全年净增 12 万家（S2）；2026 年新增 5.5 万台冰柜（S3）。五码合一让每瓶货的流向、兑奖和费用可追溯（S1、S12），这正是门店动销分析的数据底座。</li>
+<li><b>我的建议：</b>把单店产出、动销率和终端新鲜度作为核心指标，搭建“总览—下钻—门店预警”三层看板；对新增冰柜做增量评估，区分冰柜带来的新增销量和本来就会发生的销量（第 5、6 节）。</li>
+</ol></div>
+
+<h3>JD 职责与本作品对应关系</h3>
+<table>
+<tr><th style="width:30%">JD 职责 / 要求</th><th>本作品对应内容</th></tr>
+<tr><td>业务分析支持：数据提取、整理与分析，输出报告</td><td>第 1–4 节：整理 9 张公开数据表，导入 SQLite，用 SQL 计算份额变化、品类跑赢幅度、竞品同比</td></tr>
+<tr><td>BI 看板开发与维护</td><td>第 5.3 节：门店动销看板三层结构设计（总览、渠道与区域下钻、门店预警清单）</td></tr>
+<tr><td>数据核对与口径整理</td><td>第 5.1 节：8 项终端指标的定义、公式与常见口径陷阱</td></tr>
+<tr><td>AI 工具应用探索，核验输出结果</td><td>第 5.4 节：AI 生成周报的数字自动核验流程</td></tr>
+<tr><td>SQL：多表关联、聚合、子查询、窗口函数</td><td>第 5.2 节门店动销预警 SQL；附录 SQL 用到 LAG 窗口函数与子查询</td></tr>
+<tr><td>加分项：快消 / 零售、渠道、门店动销</td><td>第 3 节渠道分析；附：连锁门店经营诊断的企业实践</td></tr>
+</table>
+
+<h2>1. 行业大盘：饮料进入存量竞争</h2>
+<div class="charts">
+<figure><img src="charts/c1_industry.png"><figcaption>数据：国家统计局、尼尔森IQ，经新京报转引（S1）。2026 年为按前 7 个月推算。</figcaption></figure>
+<figure><img src="charts/c2_category.png"><figcaption>数据：尼尔森IQ（S1）。份额为占饮料销售额比例。</figcaption></figure>
+</div>
+<table>
+<tr><th>指标（尼尔森IQ，S1）</th><th>过去</th><th>现在</th><th>含义</th></tr>
+<tr><td>全国线下饮料数值铺货率</td><td class="n">91%（2020）</td><td class="n">95%（2026）</td><td>能铺的店基本都铺了</td></tr>
+<tr><td>全国线下快消品门店数</td><td class="n">约 626 万家（2024）</td><td class="n">约 617 万家（2026）</td><td>门店总数在减少</td></tr>
+<tr><td>单店产出增速</td><td class="n">+7.1%（2025）</td><td class="n">−5.3%（2026）</td><td>每家店卖得更少了</td></tr>
+<tr><td>饮料全渠道销售额（截至 2026 年 9 月）</td><td></td><td class="n">同比 −5.1%</td><td>大盘整体收缩</td></tr>
+<tr><td>无糖 vs 含糖产品增速（截至 2026 年 9 月）</td><td></td><td class="n">+10.3% vs −8.6%</td><td>增长集中在健康化品类</td></tr>
+</table>
+<p><b>解读：</b>过去十年最有效的三个增长杠杆——覆盖率、铺货、门店数量——在 2026 年同时减速。品类层面分化明显：即饮茶份额从 17.6% 升到 25.0%，功能饮料从 16.5% 升到 19.9%，碳酸和亚洲传统饮料在萎缩。另据马上赢对典型门店的监测，2026 年二季度汽水、果汁、有糖茶、包装水等品类几乎全线下滑，只有无糖即饮茶保持 16.1% 的增长（S6）。<b>对数据团队来说，这意味着分析重心要从“铺了多少店”转向“每家店卖了多少、卖得快不快”。</b></p>
+
+<h2>2. 元气森林：份额与品类表现</h2>
+<div class="charts">
+<figure><img src="charts/c3_share.png"><figcaption>数据：尼尔森IQ 全国线下，基于饮料整体（S1）。2026.9 为截至 2026 年 9 月。</figcaption></figure>
+<figure><img src="charts/c4_vs_category.png"><figcaption>数据：尼尔森IQ（S1）。“亚洲传统饮料”对应好自在等产品。</figcaption></figure>
+</div>
+<table>
+<tr><th>期间</th><th>线下销售额份额</th><th>较上期（百分点）</th><th>相对增幅</th></tr>
+<tr><td>2023</td><td class="n">1.87%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>2024</td><td class="n">2.13%</td><td class="n">+0.26</td><td class="n">+13.9%</td></tr>
+<tr><td>2025</td><td class="n">2.24%</td><td class="n">+0.11</td><td class="n">+5.2%</td></tr>
+<tr><td>截至 2026.9</td><td class="n">2.30%</td><td class="n">+0.06</td><td class="n">+2.7%</td></tr>
+</table>
+<p class="note">计算：本人用 SQL 的 LAG 窗口函数计算（附录查询 1）。2026.9 为截至 9 月的数据，与全年口径不完全可比。</p>
+<div class="charts">
+<figure><img src="charts/c5_lines.png"><figcaption>数据：元气森林 2025 全国经销商大会披露（S4），企业口径，未经审计。</figcaption></figure>
+<figure><img src="charts/c6_electrolyte.png"><figcaption>数据：马上赢，2025 年上半年（S2）。“其他”= 100% 减去前三名，为本人推算。</figcaption></figure>
+</div>
+<p><b>解读：</b>元气森林 2025 年整体业绩同比增长 26%（S4），2026 年在两个高份额品类里继续保持双位数增长，外星人份额提升 1.4 个百分点（S5）。值得注意的是两点：一是份额增幅逐期收窄，说明“高基数上的增长”越来越难；二是 2026 年公司主动精简在售品项，库存状况为近年最好（S12），增长更依赖少数核心单品在每家店的动销效率。</p>
+
+<h2>3. 渠道：从“铺得广”到“转得快”</h2>
+<div class="charts">
+<figure><img src="charts/c8_channel.png"><figcaption>数据：尼尔森IQ，截至 2026 年 6 月，占包装饮料全渠道销售额（S1）。</figcaption></figure>
+<figure>
+<table style="margin-top:0">
+<tr><th>元气森林渠道指标</th><th>数值</th></tr>
+<tr><td>合作网点（2025 年底）</td><td class="n">128 万家，净增 12 万（S2）</td></tr>
+<tr><td>新增覆盖城市（2025）</td><td class="n">64 个（S2）</td></tr>
+<tr><td>城市覆盖率（2026）</td><td class="n">72%，+7 个百分点（S3）</td></tr>
+<tr><td>新增冰柜（2026）</td><td class="n">5.5 万台（S3）</td></tr>
+<tr><td>冰柜渗透率（2026）</td><td class="n">+2.9%（S3）</td></tr>
+<tr><td>一线城市前置仓份额</td><td class="n">约 50%，北京约 70%（S3）</td></tr>
+<tr><td>2027 年计划</td><td class="n">新增 7000 家批发商、800 家“邮差”（S3）</td></tr>
+</table>
+<figcaption>注：企业披露口径，未经审计；冰柜渗透率提升的单位按原文。</figcaption>
+</figure>
+</div>
+<p><b>三个观察：</b></p>
+<p>① <b>食杂店占 45.6%，是最大也最难管的渠道。</b>夫妻店数量多、单店小、数据不在系统里，过去主要靠业务员跑店。元气森林 2027 年计划补充批发商和“邮差”，就是为了覆盖业务员到不了的末端和特殊渠道（S3）。</p>
+<p>② <b>“一元乐享 + 五码合一”把终端变成了可度量的数据。</b>五码合一让每瓶货的流向、每次兑奖、每笔费用可追溯，兑奖活跃终端数居行业第二，全年新增终端覆盖超过 300 万套（S1、S12）。对分析团队来说，这意味着第一次可以按“门店 × 单品 × 周”观察真实动销，而不只是经销商进货。</p>
+<p>③ <b>铺到了不等于卖动了。</b>媒体在安徽一个县级市走访发现，部分外星人电解质水终端库存的生产日期仍停留在 2025 年（S10）。网点数量增长和终端动销之间存在“时间差”，需要用指标及时发现。</p>
+
+<h2>4. 竞品对标：大单品 + 渠道纵深</h2>
+<div class="charts">
+<figure><img src="charts/c7_nongfu.png"><figcaption>数据：农夫山泉年报（S7、S8）。茶饮料以东方树叶为主。</figcaption></figure>
+<figure>
+<table style="margin-top:0">
+<tr><th>对标项</th><th>农夫山泉</th><th>康师傅</th></tr>
+<tr><td>2025 饮品相关收入</td><td class="n">525.5 亿，+22.5%</td><td class="n">饮品 501.2 亿，−2.9%</td></tr>
+<tr><td>2025 茶饮料收入</td><td class="n">216.0 亿，+29.0%</td><td class="n">206 亿，−5.1%</td></tr>
+<tr><td>即饮茶份额（马上赢）</td><td class="n">23.7% → 31.1%</td><td class="n">27.4% → 26.8%</td></tr>
+<tr><td>经销商数量</td><td class="n">—</td><td class="n">57609 家，一年减少 9606</td></tr>
+</table>
+<figcaption>即饮茶份额为 2025Q1 → 2026Q1（S9）；康师傅数据来自其 2025 年报，经媒体转引（S9）。</figcaption>
+</figure>
+</div>
+<p><b>启示：</b>农夫山泉的茶饮料收入从 2023 年的 126.6 亿元增长到 2025 年的 216.0 亿元（本人用 SQL 子查询计算同比分别为 +32.3%、+29.0%），靠的是一个健康化大单品叠加强渠道。康师傅则相反，含糖茶下滑、经销商减少，货架份额在流失（S9）。元气森林的外星人和好自在已具备大单品雏形，下一步的竞争点在于<b>单品在每家店的动销效率和渠道库存健康度</b>，这也是第 5 节指标体系的出发点。</p>
+
+<h2>5. 门店动销指标体系与 BI 看板设计</h2>
+<p class="note">说明：元气森林内部数据不公开。本节是我根据公开披露的“五码合一”机制，设计的分析框架和数据模型示意，没有使用或编造任何内部数据；实际字段和口径需以公司系统为准。</p>
+
+<h3>5.1 核心指标与口径</h3>
+<table>
+<tr><th style="width:16%">指标</th><th style="width:36%">公式</th><th>回答什么问题 / 口径注意</th></tr>
+<tr><td>数值铺货率</td><td>有售门店数 ÷ 覆盖门店总数</td><td>铺到了多少店。分母要固定为同一批门店，否则门店增减会扭曲趋势</td></tr>
+<tr><td>加权铺货率</td><td>有售门店的品类销售额 ÷ 全部门店品类销售额</td><td>铺进的是不是“能卖的店”。高于数值铺货率，说明铺得准（S11）</td></tr>
+<tr><td>单店产出</td><td>销售额 ÷ 有售门店数 ÷ 天数</td><td>每家店卖得动多少。要按同店口径看，剔除新开店的爬坡期</td></tr>
+<tr><td>动销率</td><td>统计期内有扫码 / 兑奖记录的门店 ÷ 已铺货门店</td><td>铺进去的货有没有在卖。需定义“有动销”的最低瓶数门槛</td></tr>
+<tr><td>渠道库存天数</td><td>经销商 + 批发商库存 ÷ 近 4 周日均出库</td><td>渠道里压了多少货。过高意味着压货风险</td></tr>
+<tr><td>终端新鲜度</td><td>抽检日期 − 生产日期（按门店分布）</td><td>是否出现临期货。对应第 3 节的“时间差”问题</td></tr>
+<tr><td>冰柜单产</td><td>有冰柜门店销售额 ÷ 冰柜台数</td><td>冰柜投放是否有效。需与相似的无冰柜门店对比，才能看出增量</td></tr>
+<tr><td>兑奖活跃率</td><td>有兑奖门店数 ÷ 参与活动门店数</td><td>促销是否真正带动消费者购买，而非只停留在进货环节</td></tr>
+</table>
+
+<h3>5.2 数据模型与门店动销预警 SQL</h3>
+<p>以五码合一的扫码记录为核心事实表（箱码出库 → 经销商 → 门店 → 消费者兑奖），关联门店、单品、经销商、冰柜四张维度表。下面的查询找出<b>近 4 周销量比前 4 周下降超过 30%、但仍在铺货状态</b>的门店，作为业务员优先拜访清单：</p>
+<pre>WITH weekly AS (              -- 门店 × 单品 × 周 的消费者扫码瓶数
+  SELECT s.store_id, f.sku_id, DATE(f.scan_time, 'weekday 0') AS week_end,
+         COUNT(*) AS bottles
+  FROM fact_scan f
+  JOIN dim_store s ON s.store_id = f.store_id
+  WHERE f.scan_type = 'consumer_redeem'
+  GROUP BY s.store_id, f.sku_id, week_end
+),
+rolling AS (                  -- 窗口函数：近 4 周 vs 前 4 周
+  SELECT store_id, sku_id, week_end,
+         SUM(bottles) OVER w4      AS last_4w,
+         SUM(bottles) OVER w4_prev AS prev_4w
+  FROM weekly
+  WINDOW w4      AS (PARTITION BY store_id, sku_id ORDER BY week_end
+                     ROWS BETWEEN 3 PRECEDING AND CURRENT ROW),
+         w4_prev AS (PARTITION BY store_id, sku_id ORDER BY week_end
+                     ROWS BETWEEN 7 PRECEDING AND 4 PRECEDING)
+)
+SELECT r.store_id, d.region, d.channel_type, r.sku_id, r.last_4w, r.prev_4w,
+       ROUND(1.0 * r.last_4w / r.prev_4w - 1, 3) AS chg
+FROM rolling r
+JOIN dim_store d ON d.store_id = r.store_id
+WHERE r.week_end = (SELECT MAX(week_end) FROM weekly)      -- 子查询：只看最新一周
+  AND r.prev_4w &gt;= 24                                       -- 门槛：避免小基数误报
+  AND 1.0 * r.last_4w / r.prev_4w - 1 &lt; -0.30
+ORDER BY chg;</pre>
+
+<h3>5.3 看板结构（三层，示意）</h3>
+<div class="wire">
+<div class="lab">第一层：总览（区域经理每周一查看）</div>
+<div class="wrow"><div><b>销售额 / 同比</b><span>全国 · 周 / 月</span></div><div><b>数值 / 加权铺货率</b><span>按单品</span></div><div><b>单店产出</b><span>同店口径</span></div><div><b>动销率</b><span>已铺货门店</span></div><div><b>渠道库存天数</b><span>预警线</span></div></div>
+<div class="lab">第二层：下钻（筛选：区域 · 城市等级 · 渠道类型 · 单品 · 时间）</div>
+<div class="wrow"><div><b>区域 × 渠道矩阵</b><span>单店产出热力图</span></div><div><b>单品趋势</b><span>周销量与铺货率走势</span></div><div><b>冰柜效果</b><span>有 / 无冰柜门店对比</span></div></div>
+<div class="lab">第三层：行动清单（业务员和经销商使用）</div>
+<div class="wrow"><div><b>动销下滑门店</b><span>5.2 节 SQL 输出，可导出</span></div><div><b>临期风险门店</b><span>按生产日期排序</span></div><div><b>高潜未铺门店</b><span>同商圈同类门店有售、本店未铺</span></div></div>
+</div>
+
+<h3>5.4 AI 辅助分析与结果核验</h3>
+<p>用大模型把看板数据整理成每周经营周报，可以节省写作时间，但大模型可能写错数字或编造原因。我的做法是：<b>① 只把 SQL 查询结果作为输入，不让模型自己“估算”；② 用脚本抽取周报里的每一个数字，逐个与查询结果比对，不一致的标红；③ 模型给出的原因解释只作为“待验证假设”，由分析师用数据或业务反馈确认。</b>我在连锁门店经营分析项目中做 AI 问答功能时，用的就是“AI 输出 → SQL 回查原始数据”的核验方式。</p>
+
+<h2>6. 建议</h2>
+<table>
+<tr><th style="width:24%">建议</th><th>依据</th><th style="width:28%">怎么衡量</th></tr>
+<tr><td><b>1. 核心 KPI 从铺货率转向单店产出和动销率</b></td><td>全国铺货率已达 95%，单店产出增速转负（S1）；公司 2027 年目标也是从“铺得广”转向“转得快”（S1）</td><td>同店单店产出、动销率按周跟踪</td></tr>
+<tr><td><b>2. 用扫码数据做滞销和临期预警</b></td><td>终端存在生产日期偏旧的库存（S10）；五码合一已能追踪货品流向（S2）</td><td>预警门店拜访后 4 周销量恢复比例</td></tr>
+<tr><td><b>3. 对新增冰柜做增量评估</b></td><td>2026 年新增 5.5 万台冰柜（S3）。冰柜往往投给本来就好卖的店，直接比较会高估效果</td><td>与相似门店对比投放前后变化（双重差分），估计每台冰柜的增量销量</td></tr>
+<tr><td><b>4. 新品测试同时看数值和加权铺货率</b></td><td>公司 2026 年改为先小范围测试新品（S12）；限定口味占当季销售额 7%–9%（S1）</td><td>测试门店的单店产出与复购，而非只看铺了多少店</td></tr>
+<tr><td><b>5. 下沉与特渠按批次跟踪</b></td><td>2027 年计划新增 7000 家批发商和 800 家邮差（S3），食杂店占全渠道 45.6%（S1）</td><td>按开发月份分组，追踪新网点 3 个月动销留存</td></tr>
+</table>
+<p><b>主要风险：</b>① 电解质水竞争者超过 28 个品牌，价格带被拉低到 3 元左右（S5、S6、S13），高份额可能被价格战侵蚀；② 份额增幅逐期收窄，在大盘下滑时维持双位数增长难度上升；③ 渠道扩张与终端动销之间的“时间差”如果扩大，可能重新形成渠道库存压力。</p>
+
+<h2>7. 数据、方法与局限</h2>
+<p><b>流程：</b>公开数据整理为 9 张 CSV 表 → 用 Python 导入 SQLite → 用 SQL 计算份额变化、品类跑赢幅度、竞品同比与集中度 → 用 Python（matplotlib）出图。</p>
+<pre>-- 附录查询 1：元气森林份额逐期变化（窗口函数 LAG）
+SELECT period, share_pct,
+       ROUND(share_pct - LAG(share_pct) OVER (ORDER BY period), 2)              AS chg_pp,
+       ROUND(100.0 * (share_pct / LAG(share_pct) OVER (ORDER BY period) - 1), 1) AS rel_growth_pct
+FROM yqsl_share;
+
+-- 附录查询 2：农夫山泉茶饮料收入同比（相关子查询）
+SELECT t.year, t.tea_revenue_100m,
+       ROUND(100.0 * (t.tea_revenue_100m /
+             (SELECT p.tea_revenue_100m FROM nongfu_tea_revenue p WHERE p.year = t.year - 1) - 1), 1) AS yoy_pct
+FROM nongfu_tea_revenue t;</pre>
+<p><b>局限：</b>① 元气森林未上市，公司数据来自经销商大会披露，属于企业口径、未经审计；② 尼尔森IQ和马上赢的数据经媒体转引，我无法直接取得原始报告，统计范围和口径以原报告为准；③ 各数据期间不完全一致（全年、截至 9 月、上半年），对比时已注明；④ 第 5 节为基于公开信息的框架设计，没有内部数据验证。</p>
+
+<p style="margin-top:8pt"><b>附：相关实践经历</b>　连锁门店经营诊断（2026.10–2026.12）：整合 7 家直营店、58 家加盟与合作门店的收银及批发出货数据共 34.4 万条，按渠道和门店拆分经营指标；与业务方核实 25 组收银与报表差异，统一对账口径；用 Streamlit 搭建经营看板并完成企业试点。演示：huajuiq-demo.streamlit.app。<b>与本岗位的关联：</b>门店与批发渠道数据的清洗、口径核对，以及把分析结论落到门店层面的经营建议。</p>
+
+<h2>数据来源</h2>
+<ol class="src">
+<li>S1 新京报：元气森林 2026 年经销商大会报道，含尼尔森IQ、国家统计局数据：https://www.bjnews.com.cn/detail/1795435357168739.html</li>
+<li>S2 证券日报（东方财富转载）：十周年的元气森林，2026-11-21：https://finance.eastmoney.com/a/202611213936791993.html</li>
+<li>S3 证券之星：元气森林渠道数据（城市覆盖率、冰柜、前置仓、2027 计划）：https://wap.stockstar.com/detail/IG2026112400037784</li>
+<li>S4 雪豹财经社（新浪转载）：元气森林 2025 年业绩，2025-11-18：https://t.cj.sina.com.cn/articles/view/7689447101/1ca53a6bd00101eb48</li>
+<li>S5 凤凰网财经：元气森林做减法这一年：https://finance.ifeng.com/c/8yJslj9Hpx8</li>
+<li>S6 格隆汇：元气森林在售品项最少的一年（含马上赢品类数据）：https://m.gelonghui.com/p/7513901</li>
+<li>S7 瑞财经（新浪转载）：农夫山泉 2025 年业绩：https://cj.sina.com.cn/articles/view/2587691232/9a3d08e002001njtc</li>
+<li>S8 中国企业家（36氪）：农夫山泉茶饮料 2023–2025 收入：https://www.36kr.com/p/3739017837789192</li>
+<li>S9 钛媒体：饮品一哥换人（康师傅年报数据、马上赢即饮茶份额）：https://www.tmtpost.com/8093590.html</li>
+<li>S10 DoNews：从爆款到放量，元气森林经销商卡在哪了：https://www.donews.com/news/detail/1/6508333.html</li>
+<li>S11 36氪：数读有糖茶，元气森林冰茶铺市率：https://www.36kr.com/p/3402335288187011</li>
+<li>S12 食品观察家（新浪转载）：元气森林一元乐享与渠道改革，2026-11-23：https://cj.sina.com.cn/articles/view/1820447737/6c81d3f901903dn38</li>
+<li>S13 网易号：东方树叶与电解质水价格带分析（外星人约 3 元功能水、农夫山泉 3 元多定价）：https://www.163.com/dy/article/L3DPTIM10539H8EY.html</li>
+</ol>
+</body></html>
